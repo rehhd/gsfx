@@ -4,21 +4,52 @@ A terminal soundboard that sits between your microphone and Discord (or any app)
 
 ```
  your mic ──► GSFX ──► "GSFX Virtual Mic" ──► Discord
-                  ▲    └──► your headphones (so you hear the sounds too)
-           sound effects
+               ▲   └──► your headphones (so you hear the sounds too)
+         sound effects
 ```
 
-## Install / run
+## Install
 
-Needs PipeWire (or PulseAudio) with `pactl`, plus `ffmpeg` (used to decode mp3/ogg/flac/m4a/...).
+GSFX runs on Linux with PipeWire or PulseAudio, and needs Python 3.10 or newer.
+
+**1. Install the system tools** (`ffmpeg` decodes your sound files, `pactl` creates the virtual mic):
+
+| Distro | Command |
+|---|---|
+| Arch / Manjaro | `sudo pacman -S ffmpeg libpulse` |
+| Ubuntu / Debian / Mint / Pop!_OS | `sudo apt install ffmpeg pulseaudio-utils` |
+| Fedora | `sudo dnf install ffmpeg pulseaudio-utils` |
+
+**2. Install GSFX** with [uv](https://docs.astral.sh/uv/) (recommended):
 
 ```sh
-cd ~/Projects/gsfx
-uv tool install -e .        # puts `gsfx` in ~/.local/bin
+uv tool install git+https://github.com/rehhd/gsfx
+```
+
+or with [pipx](https://pipx.pypa.io/):
+
+```sh
+pipx install git+https://github.com/rehhd/gsfx
+```
+
+**3. Run it:**
+
+```sh
 gsfx
 ```
 
-Or run it without installing: `uv run gsfx`.
+If your shell says `command not found`, run `uv tool update-shell` (or `pipx ensurepath`) and open a new terminal.
+
+To update later: `uv tool upgrade gsfx` (or `pipx upgrade gsfx`).
+To uninstall: `uv tool uninstall gsfx` (or `pipx uninstall gsfx`).
+
+### From source
+
+```sh
+git clone https://github.com/rehhd/gsfx
+cd gsfx
+uv run gsfx
+```
 
 ## Hooking it up to Discord
 
@@ -103,3 +134,7 @@ then `systemctl --user enable --now gsfx`.
 ## Files
 - settings: `~/.config/gsfx/config.json`
 - sounds: `~/.local/share/gsfx/sounds/`
+
+## License
+
+MIT, see [LICENSE](LICENSE).

@@ -3,15 +3,28 @@ name = "gsfx"
 version = "0.1.0"
 description = "GSFX: a terminal soundboard that sits between your mic and Discord"
 readme = "README.md"
-requires-python = ">=3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
 dependencies = [
-    "numpy>=2.5.5",
-    "soundcard>=0.4.6",
+    "numpy>=1.23",
+    "soundcard>=0.4.5",
 ]
+keywords = ["soundboard", "discord", "pipewire", "pulseaudio", "microphone"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Mixers",
+]
+
+[project.urls]
+Homepage = "https://github.com/rehhd/gsfx"
+Issues = "https://github.com/rehhd/gsfx/issues"
 
 [project.scripts]
 gsfx = "gsfx.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.13.14,<0.14.0"]
-build-backend = "uv_build"
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
