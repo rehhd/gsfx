@@ -62,8 +62,11 @@ class Server:
         class S(socketserver.ThreadingMixIn, socketserver.UnixStreamServer):
             daemon_threads = True
 
-        self._srv = S(str(SOCKET_PATH), H)
-        os.chmod(SOCKET_PATH, 0o600)
+        old_umask = os.umask(0o177)  # socket is created owner-only, no window for others
+        try:
+            self._srv = S(str(SOCKET_PATH), H)
+        finally:
+            os.umask(old_umask)
         threading.Thread(target=self._srv.serve_forever, daemon=True).start()
 
     def stop(self) -> None:

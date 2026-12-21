@@ -1,6 +1,6 @@
 [project]
 name = "gsfx"
-version = "0.1.0"
+version = "0.1.1"
 description = "GSFX: a terminal soundboard that sits between your mic and Discord"
 readme = "README.md"
 license = "MIT"

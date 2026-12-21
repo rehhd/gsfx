@@ -12,7 +12,8 @@ CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") 
 DATA_DIR = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "gsfx"
 SOUNDS_DIR = DATA_DIR / "sounds"
 CONFIG_FILE = CONFIG_DIR / "config.json"
-SOCKET_PATH = Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp") / "gsfx.sock"
+_RUNTIME = os.environ.get("XDG_RUNTIME_DIR")
+SOCKET_PATH = Path(_RUNTIME) / "gsfx.sock" if _RUNTIME else Path(f"/tmp/gsfx-{os.getuid()}.sock")  # noqa: S108
 
 DEFAULTS: dict = {
     "input": None,             # pulse source id of the real microphone (None = system default)

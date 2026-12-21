@@ -22,6 +22,7 @@ AUDIO_EXTS = {
 # keys usable in pad mode (uppercase + space are reserved for controls)
 PAD_KEYS = "1234567890qwertyuiopasdfghjklzxcvbnm"
 RESERVED_NAMES = {"mic", "sfx", "monitor", "all"}
+MAX_SECONDS = 600  # longer files are cut off, so a stray movie doesn't eat gigabytes of RAM
 
 
 class LibraryError(Exception):
@@ -33,7 +34,7 @@ def decode(path: Path) -> np.ndarray:
     if not shutil.which("ffmpeg"):
         raise LibraryError("ffmpeg is required to decode audio files")
     r = subprocess.run(
-        ["ffmpeg", "-v", "error", "-nostdin", "-i", str(path),
+        ["ffmpeg", "-v", "error", "-nostdin", "-i", str(path), "-t", str(MAX_SECONDS),
          "-f", "f32le", "-ac", str(CHANNELS), "-ar", str(RATE), "-"],
         capture_output=True,
     )

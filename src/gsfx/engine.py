@@ -317,7 +317,7 @@ class Engine:
                     self.mon_error = "monitor device not found"
                     self._mon_restart.wait(2.0)
                     continue
-                if dev.id == self.active_output or dev.id == virtual.SINK:
+                if dev.id in (self.active_output, virtual.SINK):
                     self.mon_error = "monitor device is the same as the output; monitor disabled"
                     self._mon_restart.wait(2.0)
                     continue

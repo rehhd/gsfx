@@ -67,7 +67,7 @@ def pct(arg: str, current: int, hi: int = 200) -> int:
         else:
             v = int(arg.rstrip("%"))
     except (ValueError, IndexError):
-        raise CommandError(f"expected a volume like 80, +10 or -10, got '{arg}'")
+        raise CommandError(f"expected a volume like 80, +10 or -10, got '{arg}'") from None
     return max(0, min(hi, v))
 
 
@@ -110,6 +110,10 @@ class Commands:
             raise
         except (CommandError, LibraryError, virtual.VirtualError, RuntimeError) as e:
             return f"{R}error:{X} {e}"
+        except (Quit, KeyboardInterrupt):
+            raise
+        except Exception as e:  # disk full, permissions, a device vanishing, ...
+            return f"{R}error:{X} {type(e).__name__}: {e}"
 
     def _play(self, name: str) -> str:
         if self.engine is None:
@@ -370,7 +374,7 @@ class Commands:
         try:
             s, e = float(start), (float(end) if end is not None else None)
         except ValueError:
-            raise CommandError("start/end must be numbers of seconds")
+            raise CommandError("start/end must be numbers of seconds") from None
         length = self.lib.trim(name, s, e)
         return f"trimmed {name} → {length:.2f}s"
 
@@ -392,7 +396,7 @@ class Commands:
         try:
             secs = float(seconds)
         except ValueError:
-            raise CommandError("seconds must be a number")
+            raise CommandError("seconds must be a number") from None
         if not 0 < secs <= 60:
             raise CommandError("record between 0 and 60 seconds")
         print(f"{R}● recording {secs:g}s...{X}", flush=True)
@@ -412,7 +416,7 @@ class Commands:
         names = self.lib.names()
         if not names:
             raise CommandError("no sounds")
-        return self.engine.play(random.choice(names))
+        return self.engine.play(random.choice(names))  # noqa: S311
 
     @command("stop", "[sound|all]", "stop one sound or everything", aliases=("s",), engine=True, group="Playback")
     def cmd_stop(self, snd=None):
@@ -472,7 +476,7 @@ class Commands:
         try:
             db = float(value)
         except ValueError:
-            raise CommandError("gate takes 'off' or a dB value like -45")
+            raise CommandError("gate takes 'off' or a dB value like -45") from None
         if db > 0:
             db = -db
         self.cfg["gate"] = max(-90.0, db)
